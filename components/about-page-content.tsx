@@ -30,9 +30,6 @@ const benefits = [
 const team = [
   { name: 'Navneet Jain', role: 'Founder & COO' },
   { name: 'Nidhi Tandon', role: 'Chief Marketing Officer' },
-  { name: 'Ritu Kashyap', role: 'Key Account Manager' },
-  { name: 'Sumit Dayal', role: 'Accounts Manager' },
-  { name: 'Radha Raman', role: 'Manager — Production' },
 ]
 
 export default function AboutPageContent() {
@@ -201,11 +198,11 @@ export default function AboutPageContent() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mx-auto grid max-w-xl grid-cols-1 gap-5 sm:grid-cols-2">
             {team.map((m, i) => (
               <motion.div
                 key={m.name}
-                className="rounded-xl border border-border bg-card px-4 py-5 text-center"
+                className="rounded-xl border border-border bg-card px-6 py-6 text-center"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

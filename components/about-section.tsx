@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Image from 'next/image'
 
 const milestones = [
   { year: '2010', text: 'Founded by Navneet Jain in Karnal, Haryana' },
@@ -12,7 +11,7 @@ const milestones = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 md:py-32 bg-background overflow-hidden">
+    <section id="about" className="pt-24 md:pt-32 pb-14 md:pb-16 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
@@ -34,7 +33,7 @@ export default function AboutSection() {
         </motion.div>
 
         {/* Two column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Image side */}
           <motion.div
             className="relative"
@@ -44,11 +43,14 @@ export default function AboutSection() {
             transition={{ duration: 0.8 }}
           >
             <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
-              <Image
-                src="/images/about-bg.jpg"
-                alt="Vardhman Composites Manufacturing Facility"
-                fill
-                className="object-cover"
+              <video
+                src="/videos/gallery-1.mp4"
+                poster="/images/about-bg.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 h-full w-full object-cover"
               />
               {/* Badge */}
               <div className="absolute bottom-6 left-6 bg-[#0e1c2f]/90 backdrop-blur-sm rounded-xl px-6 py-4">

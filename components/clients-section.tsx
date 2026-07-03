@@ -1,19 +1,44 @@
 'use client'
 
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import AuroraField, { GLASS, GlassCard, Coin } from './aurora-field'
 
-// Placeholder esteemed clients (replace with real logos/names when provided) — shown as original monograms.
-const clients = [
-  { name: 'Sobha Developers', abbr: 'SD' },
-  { name: 'DLF Limited', abbr: 'DLF' },
-  { name: 'Tata Housing', abbr: 'TH' },
-  { name: 'Godrej Properties', abbr: 'GP' },
-  { name: 'L&T Realty', abbr: 'LT' },
-  { name: 'Prestige Group', abbr: 'PG' },
-  { name: 'Brigade Group', abbr: 'BG' },
-  { name: 'Puravankara', abbr: 'PV' },
+// Esteemed clients. `domain` (when set) loads a live logo from the web; on failure it
+// gracefully falls back to the branded monogram, so a card is never broken.
+type Client = { name: string; abbr: string; domain?: string }
+
+const clients: Client[] = [
+  { name: 'NBCC', abbr: 'NB', domain: 'nbccindia.com' },
+  { name: 'DDA', abbr: 'DDA', domain: 'dda.gov.in' },
+  { name: 'PWD, Delhi', abbr: 'PWD' },
+  { name: 'DTTDC', abbr: 'DT' },
+  { name: 'IDCO, Odisha', abbr: 'ID', domain: 'idco.in' },
+  { name: 'Larsen & Toubro Ltd', abbr: 'L&T', domain: 'larsentoubro.com' },
+  { name: 'Reliance Industries Ltd', abbr: 'RIL', domain: 'ril.com' },
+  { name: 'IOCL', abbr: 'IOC', domain: 'iocl.com' },
+  { name: 'BL Infra Pvt Ltd', abbr: 'BL' },
+  { name: 'Tewatia Construction Pvt Ltd', abbr: 'TC' },
+  { name: 'Signature Global Group', abbr: 'SG', domain: 'signatureglobal.in' },
+  { name: 'Wave City Projects', abbr: 'WC', domain: 'wavecity.in' },
+  { name: 'AGI India', abbr: 'AGI' },
+  { name: 'Ashiana Housing Ltd', abbr: 'AH', domain: 'ashianahousing.com' },
+  { name: 'Royal Green Realty Ltd', abbr: 'RG', domain: 'royalgreenrealty.com' },
+  { name: 'Home & Soul Ltd', abbr: 'HS' },
+  { name: 'Fusion Builtech', abbr: 'FB', domain: 'fusionbuildtech.com' },
+  { name: 'Express Builders', abbr: 'EB' },
+  { name: 'Phoenix Developers, Hyderabad', abbr: 'PD' },
+  { name: 'IIT Guwahati', abbr: 'IIT', domain: 'iitg.ac.in' },
+  { name: 'IIT Tirupati', abbr: 'IIT', domain: 'iittp.ac.in' },
+  { name: 'AIIMS Raipur', abbr: 'AR', domain: 'aiimsraipur.edu.in' },
+  { name: 'AIIMS Bathinda', abbr: 'AB', domain: 'aiimsbathinda.edu.in' },
+  { name: 'AIIMS Darbhanga', abbr: 'AD' },
+  { name: 'Avighna India Ltd, Mumbai', abbr: 'AI' },
+  { name: 'Shishukunj International School, Indore', abbr: 'SI' },
+  { name: 'Sai International School, Bhubaneswar', abbr: 'SA' },
+  { name: 'Utkal Hospital, Bhubaneswar', abbr: 'UH' },
+  { name: 'B P Infra Projects Ltd, Ranchi', abbr: 'BP' },
 ]
 
 const testimonials = [
@@ -40,11 +65,29 @@ const stats = [
   { value: 'Pan-India', label: 'Presence' },
 ]
 
-function ClientCoin({ name, abbr }: { name: string; abbr: string }) {
+function ClientCard({ client }: { client: Client }) {
+  const [failed, setFailed] = useState(false)
+  const showLogo = client.domain && !failed
+
   return (
-    <div className={`flex w-40 shrink-0 flex-col items-center gap-3 ${GLASS} px-5 py-5`}>
-      <Coin abbr={abbr} size={56} />
-      <span className="text-center text-xs font-semibold leading-tight text-foreground/80">{name}</span>
+    <div className={`flex h-32 flex-col items-center justify-center gap-3 ${GLASS} px-4 py-5`}>
+      <div className="flex h-12 items-center justify-center">
+        {showLogo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`https://logo.clearbit.com/${client.domain}`}
+            alt={`${client.name} logo`}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="max-h-11 max-w-[130px] object-contain"
+          />
+        ) : (
+          <Coin abbr={client.abbr} size={46} />
+        )}
+      </div>
+      <span className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-foreground/80">
+        {client.name}
+      </span>
     </div>
   )
 }
@@ -85,7 +128,6 @@ function Testimonial({ t, feature }: { t: (typeof testimonials)[number]; feature
 
 export default function ClientsSection() {
   const reduced = useReducedMotion()
-  const marqueeItems = [...clients, ...clients]
 
   return (
     <section id="clients" className="relative overflow-hidden bg-background py-24 md:py-32">
@@ -127,28 +169,20 @@ export default function ClientsSection() {
           </p>
         </motion.div>
 
-        {/* Monogram wall */}
-        {reduced ? (
-          <div className="mb-20 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {clients.map((c) => (
-              <ClientCoin key={c.name} name={c.name} abbr={c.abbr} />
-            ))}
-          </div>
-        ) : (
-          <div
-            className="relative mb-20 w-full overflow-hidden py-2"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)',
-            }}
-          >
-            <div className="flex w-max gap-5 animate-marquee">
-              {marqueeItems.map((c, i) => (
-                <ClientCoin key={`${c.name}-${i}`} name={c.name} abbr={c.abbr} />
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Client logo wall */}
+        <div className="mb-20 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {clients.map((c, i) => (
+            <motion.div
+              key={c.name}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={reduced ? { duration: 0 } : { duration: 0.4, delay: Math.min(i * 0.03, 0.4) }}
+            >
+              <ClientCard client={c} />
+            </motion.div>
+          ))}
+        </div>
 
         {/* Divider + subhead */}
         <div className="mx-auto mb-10 flex max-w-xs items-center gap-4">

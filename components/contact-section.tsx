@@ -46,7 +46,7 @@ export default function ContactSection() {
                   Plot no 109-110, Sector 3, HSIIDC,<br />Karnal - 132001, Haryana, India
                 </p>
                 <a
-                  href="https://maps.app.goo.gl/Z3hXDENSDSmmtbSS7"
+                  href="https://maps.app.goo.gl/i4HNDWQFa49g7uB48"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-1.5 text-[#14a84b] dark:text-[#3ddc84] text-sm font-semibold hover:gap-2.5 transition-all"
@@ -78,8 +78,8 @@ export default function ContactSection() {
                 <a href="mailto:info@bvwindia.com" className="text-muted-foreground text-sm hover:text-[#14a84b] transition-colors block">
                   info@bvwindia.com
                 </a>
-                <a href="mailto:sales@bvwindia.com" className="text-muted-foreground text-sm hover:text-[#14a84b] transition-colors block">
-                  sales@bvwindia.com
+                <a href="mailto:admin@bvwindia.com" className="text-muted-foreground text-sm hover:text-[#14a84b] transition-colors block">
+                  admin@bvwindia.com
                 </a>
               </div>
             </div>
@@ -173,6 +173,48 @@ export default function ContactSection() {
             </form>
           </motion.div>
         </div>
+
+        {/* Split-screen map */}
+        <motion.div
+          className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-2"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          {/* Left — details */}
+          <div className="flex flex-col justify-center gap-4 p-8 md:p-10">
+            <span className="inline-flex items-center gap-2 text-[#14a84b] dark:text-[#3ddc84] text-xs tracking-[0.3em] font-semibold uppercase">
+              <span className="h-px w-8 bg-current" />
+              Visit Us
+            </span>
+            <h3 className="font-serif text-2xl md:text-3xl text-foreground">Find Us on the Map</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Plot no 109-110, Sector 3, HSIIDC,<br />Karnal - 132001, Haryana, India
+            </p>
+            <a
+              href="https://maps.app.goo.gl/i4HNDWQFa49g7uB48"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-[#14a84b] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c]"
+            >
+              <Navigation size={15} />
+              Get Directions
+            </a>
+          </div>
+
+          {/* Right — embedded map */}
+          <div className="relative min-h-[320px] w-full">
+            <iframe
+              title="BVW Vardhman Composites India location"
+              src="https://www.google.com/maps?q=Vardhman%20Composites%20Plot%20109-110%20Sector%203%20HSIIDC%20Karnal%20132001%20Haryana&output=embed"
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   )

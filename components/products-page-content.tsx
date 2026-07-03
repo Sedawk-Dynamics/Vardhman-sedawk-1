@@ -3,164 +3,8 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check, MapPin, ArrowRight } from 'lucide-react'
-
-type Product = {
-  name: string
-  desc: string
-  image: string
-  features: string[]
-  applications: string
-}
-
-const wpcProducts: Product[] = [
-  {
-    name: 'WPC Doors',
-    desc: 'Engineered Wood Plastic Composite doors that deliver the warmth of natural timber without any of its drawbacks. Built to stay perfectly intact in damp, humid and high-traffic environments where conventional wooden doors fail.',
-    image: '/images/product-wpc-door.jpg',
-    features: [
-      '100% termite-proof and borer-proof',
-      'Fully waterproof — ideal for bathrooms and wet areas',
-      'Natural wood-like grain finish, ready for paint or laminate',
-      'Fire-retardant grades available on request',
-      'Lightweight yet dimensionally stable, easy to install',
-    ],
-    applications: 'Residential interiors, bathrooms, kitchens, hospitals, hotels, schools and commercial spaces.',
-  },
-  {
-    name: 'WPC Frames',
-    desc: 'A precision-extruded replacement for traditional wooden chowkhats, our WPC frames pair perfectly with WPC doors for a complete, rot-free assembly. They will not warp, crack or absorb moisture over years of service.',
-    image: '/images/product-wpc-door.jpg',
-    features: [
-      'Immune to termites, fungus and moisture swelling',
-      'No seasoning, splitting or warping over time',
-      'Holds screws and hinges firmly like seasoned hardwood',
-      'Consistent dimensions for a flush, gap-free fit',
-      'Recyclable and eco-friendly — saves natural timber',
-    ],
-    applications: 'Door and window framing for homes, apartments, washrooms and institutional buildings.',
-  },
-  {
-    name: 'WPC Decking',
-    desc: 'Premium outdoor decking built to thrive in the harshest open-air conditions. Delivers the timeless appeal of timber decking with none of the splintering, cracking or annual upkeep.',
-    image: '/images/product-wpc-decking.jpg',
-    features: [
-      'Weatherproof and UV resistant for outdoor use',
-      'Anti-slip, splinter-free surface — barefoot friendly',
-      '100% waterproof and termite-proof',
-      'Stays cooler and retains colour over years',
-      'Eco-friendly, recyclable and low maintenance',
-    ],
-    applications: 'Terraces, balconies, poolside areas, gardens, rooftops and landscaped decks.',
-  },
-  {
-    name: 'WPC Cladding',
-    desc: 'Weather-resistant exterior and interior cladding that transforms facades with the look of real wood. Engineered to endure rain, sun and temperature swings while keeping its colour and form year after year.',
-    image: '/images/product-wpc-cladding.jpg',
-    features: [
-      'Excellent weather and UV resistance — fade resistant',
-      '100% waterproof, will not rot or attract termites',
-      'Authentic wood-grain texture in multiple shades',
-      'Low maintenance — no painting or sealing required',
-      'Quick concealed-fix installation system',
-    ],
-    applications: 'Building facades, feature walls, porticos, elevations and accent interior walls.',
-  },
-  {
-    name: 'WPC Boards',
-    desc: 'High-density multi-purpose WPC boards that serve as a durable, waterproof substitute for plywood and MDF. A versatile panel that machines, cuts and finishes like wood while resisting water and pests entirely.',
-    image: '/images/product-wpc-boards.jpg',
-    features: [
-      'Waterproof and moisture resistant — no swelling',
-      'Termite-proof and rot-proof for long service life',
-      'Accepts laminate, veneer, paint and CNC routing',
-      'Stable, uniform density with smooth surface finish',
-      'Low maintenance and fully recyclable',
-    ],
-    applications: 'Modular kitchens, wardrobes, cabinets, partitions, furniture and wall paneling.',
-  },
-  {
-    name: 'WPC Jali',
-    desc: 'Decorative WPC jali (lattice) screens that add privacy, ventilation and architectural character to any space. A maintenance-free alternative to carved wooden screens that withstands sun and rain effortlessly.',
-    image: '/images/product-flute-panel.jpg',
-    features: [
-      'Intricate patterns without the upkeep of carved wood',
-      'Weather, UV and water resistant for outdoor use',
-      'Termite-proof and rot-proof for lasting beauty',
-      'Lightweight and simple to mount or partition',
-      'Recyclable and environmentally responsible',
-    ],
-    applications: 'Privacy screens, partitions, balcony railings, facades, ceilings and garden dividers.',
-  },
-  {
-    name: 'WPC Sun Shade Facade Louvers',
-    desc: 'Architectural WPC louvers that shade facades, balconies and windows — cutting heat and glare while adding bold, linear character to elevations. Built to perform outdoors for years with zero upkeep.',
-    image: '/images/product-wpc-cladding.jpg',
-    features: [
-      'Reduces solar heat gain, glare and energy costs',
-      'Weatherproof, UV-stable and fade resistant',
-      'Termite-proof and 100% waterproof',
-      'Clean wood-look finish in multiple profiles',
-      'Engineered for secure, concealed facade fixing',
-    ],
-    applications: 'Building facades, balconies, pergolas, sunscreens, ventilated elevations and entrances.',
-  },
-  {
-    name: 'WPC Profiles',
-    desc: 'Versatile WPC profiles and sections engineered as a durable, waterproof alternative to timber battens, rafters and framing — for both interiors and exteriors. Stable, strong and effortless to work with.',
-    image: '/images/product-wpc-flooring.jpg',
-    features: [
-      'Waterproof, termite-proof and rot-proof',
-      'Dimensionally stable — no warping or cracking',
-      'Available in multiple sizes and sections',
-      'Easy to cut, drill and fix just like wood',
-      'Recyclable, eco-friendly and low maintenance',
-    ],
-    applications: 'Battens, rafters, framing, ceiling sections, pergolas and structural detailing.',
-  },
-  {
-    name: 'WPC Mouldings',
-    desc: 'Decorative WPC mouldings, beadings and trims that deliver the finish of carved wood without warping, cracking or termite damage — the perfect finishing touch for premium interiors.',
-    image: '/images/product-flute-panel.jpg',
-    features: [
-      'Crisp, detailed profiles that hold their shape',
-      'Moisture-proof and termite-proof for a lasting finish',
-      'Paint- and laminate-ready surface',
-      'Lightweight with quick, clean installation',
-      'Durable, low-maintenance and recyclable',
-    ],
-    applications: 'Skirting, cornices, panel trims, door and window casings and decorative detailing.',
-  },
-]
-
-const upvcProducts: Product[] = [
-  {
-    name: 'UPVC Windows',
-    desc: 'Energy-efficient UPVC windows that combine sleek modern aesthetics with superior performance. Their multi-chambered profiles keep interiors comfortable and quiet while standing up to weather without corroding or fading.',
-    image: '/images/product-upvc-window.jpg',
-    features: [
-      'Excellent thermal insulation for energy savings',
-      'Significant noise reduction for peaceful interiors',
-      'Corrosion-free, rust-free and weatherproof',
-      'Leak-proof, dust-proof multi-point sealing',
-      'Low maintenance with a long service life',
-    ],
-    applications: 'Residential homes, apartments, villas, offices, hotels and commercial buildings.',
-  },
-  {
-    name: 'UPVC Pipes & Fittings',
-    desc: 'High-quality UPVC pipes and fittings engineered for reliable, leak-free fluid handling. A smooth interior bore keeps flow efficient while the corrosion-free material guarantees decades of dependable service.',
-    image: '/images/product-upvc-pipes.jpg',
-    features: [
-      'Corrosion-free and chemical resistant',
-      'Leak-proof, precision-engineered joints',
-      'Smooth interior bore for unrestricted flow',
-      'Lightweight and quick to install',
-      'Long service life with minimal maintenance',
-    ],
-    applications: 'Plumbing, water supply, drainage, irrigation and industrial fluid systems.',
-  },
-]
+import { Check, ArrowRight, FileText, MessageCircle } from 'lucide-react'
+import { wpcProducts, upvcProducts, productWhatsApp, type Product } from '@/lib/products'
 
 function ProductCard({ product, i }: { product: Product; i: number }) {
   return (
@@ -172,7 +16,7 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
       transition={{ duration: 0.5, delay: i * 0.06 }}
     >
       {/* Image */}
-      <div className="relative overflow-hidden aspect-[4/3]">
+      <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-[4/3]">
         <Image
           src={product.image}
           alt={product.name}
@@ -180,14 +24,18 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-serif text-xl text-foreground mb-2">{product.name}</h3>
+        <h3 className="font-serif text-xl text-foreground mb-2">
+          <Link href={`/products/${product.slug}`} className="transition-colors hover:text-[#14a84b] dark:hover:text-[#3ddc84]">
+            {product.name}
+          </Link>
+        </h3>
         <p className="text-muted-foreground text-sm leading-relaxed mb-5">{product.desc}</p>
 
-        <ul className="space-y-2 mb-5">
+        <ul className="space-y-2 mb-6">
           {product.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2 text-sm text-foreground/80">
               <Check size={16} className="text-[#14a84b] dark:text-[#3ddc84] shrink-0 mt-0.5" />
@@ -196,14 +44,24 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
           ))}
         </ul>
 
-        <div className="mt-auto pt-4 border-t border-border">
-          <div className="flex items-start gap-2">
-            <MapPin size={15} className="text-[#1a5dab] shrink-0 mt-0.5" />
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              <span className="font-semibold text-foreground/70">Applications: </span>
-              {product.applications}
-            </p>
-          </div>
+        {/* Actions */}
+        <div className="mt-auto flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
+          <Link
+            href={`/products/${product.slug}`}
+            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#14a84b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c]"
+          >
+            <FileText size={15} />
+            View Catalogue
+          </Link>
+          <a
+            href={productWhatsApp(product.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#25D366] px-4 py-2.5 text-sm font-semibold text-[#128C3E] transition-colors hover:bg-[#25D366]/10 dark:text-[#3ddc84]"
+          >
+            <MessageCircle size={15} />
+            WhatsApp
+          </a>
         </div>
       </div>
     </motion.div>

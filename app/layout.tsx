@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Manrope, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
+import WhatsAppButton from '@/components/whatsapp-button'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -50,6 +51,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <WhatsAppButton />
         </ThemeProvider>
       </body>
     </html>

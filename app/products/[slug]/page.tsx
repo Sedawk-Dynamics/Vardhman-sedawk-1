@@ -1,0 +1,138 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Check, ArrowLeft, MapPin, MessageCircle, Phone } from 'lucide-react'
+import Navbar from '@/components/navbar'
+import Footer from '@/components/footer'
+import { products, getProduct, productWhatsApp } from '@/lib/products'
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const product = getProduct(slug)
+  if (!product) return { title: 'Product | BVW — Vardhman Composites India' }
+  return {
+    title: `${product.name} | BVW — Vardhman Composites India`,
+    description: product.desc,
+  }
+}
+
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const product = getProduct(slug)
+  if (!product) notFound()
+
+  const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3)
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <section className="bg-[#f5f2ec] py-16 dark:bg-[#0a1322] md:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <Link
+              href="/products"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#14a84b] transition-colors hover:text-[#0f8a3c] dark:text-[#3ddc84]"
+            >
+              <ArrowLeft size={16} />
+              Back to Products
+            </Link>
+
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+              {/* Image */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+                <Image src={product.image} alt={product.name} fill priority className="object-cover" />
+              </div>
+
+              {/* Detail */}
+              <div>
+                <span className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#14a84b] dark:text-[#3ddc84]">
+                  <span className="h-px w-8 bg-current" />
+                  {product.categoryLabel}
+                </span>
+                <h1 className="mb-5 font-serif text-3xl text-foreground md:text-5xl">{product.name}</h1>
+                <p className="mb-6 leading-relaxed text-muted-foreground">{product.desc}</p>
+
+                <ul className="mb-8 space-y-3">
+                  {product.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-foreground/85">
+                      <Check size={18} className="mt-0.5 shrink-0 text-[#14a84b] dark:text-[#3ddc84]" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mb-8 flex items-start gap-3 rounded-xl border border-border bg-card p-5">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-[#1a5dab]" />
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    <span className="font-semibold text-foreground/80">Applications: </span>
+                    {product.applications}
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={productWhatsApp(product.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1eb955]"
+                  >
+                    <MessageCircle size={16} />
+                    Enquire on WhatsApp
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="flex items-center justify-center gap-2 rounded-full bg-[#0e1c2f] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#14a84b] dark:bg-[#14a84b] dark:hover:bg-[#0f8a3c]"
+                  >
+                    <Phone size={16} />
+                    Get a Quote
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related products */}
+        {related.length > 0 && (
+          <section className="bg-background py-16 md:py-20">
+            <div className="mx-auto max-w-7xl px-6">
+              <h2 className="mb-8 font-serif text-2xl text-foreground md:text-3xl">Related Products</h2>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/products/${r.slug}`}
+                    className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image src={r.image} alt={r.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-serif text-lg text-foreground transition-colors group-hover:text-[#14a84b] dark:group-hover:text-[#3ddc84]">
+                        {r.name}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+      <Footer />
+    </>
+  )
+}

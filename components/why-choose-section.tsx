@@ -41,7 +41,7 @@ export default function WhyChooseSection() {
   const duplicatedFeatures = [...features, ...features]
 
   return (
-    <section className="relative overflow-hidden bg-[#f6f4ef] dark:bg-[#0a1322] py-20 md:py-28">
+    <section className="relative overflow-hidden bg-[#f6f4ef] dark:bg-[#0a1322] pt-12 md:pt-16 pb-20 md:pb-28">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
