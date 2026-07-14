@@ -1,10 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ArrowRight, FileText, MessageCircle } from 'lucide-react'
 import { wpcProducts, upvcProducts, productWhatsApp, type Product } from '@/lib/products'
+import ProductImageCarousel from '@/components/product-image-carousel'
 
 function ProductCard({ product, i }: { product: Product; i: number }) {
   return (
@@ -15,15 +15,13 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: i * 0.06 }}
     >
-      {/* Image */}
+      {/* Image(s) */}
       <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-[4/3]">
-        <Image
-          src={product.image}
+        <ProductImageCarousel
+          images={product.images}
           alt={product.name}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          overlay={<div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       </Link>
 
       {/* Content */}

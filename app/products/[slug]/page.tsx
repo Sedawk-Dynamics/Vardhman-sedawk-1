@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, ArrowLeft, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
+import ProductImageCarousel from '@/components/product-image-carousel'
 import { products, getProduct, productWhatsApp } from '@/lib/products'
 
 export function generateStaticParams() {
@@ -51,9 +52,9 @@ export default async function ProductDetailPage({
             </Link>
 
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
-              {/* Image */}
+              {/* Image(s) */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
-                <Image src={product.image} alt={product.name} fill priority className="object-cover" />
+                <ProductImageCarousel images={product.images} alt={product.name} priority />
               </div>
 
               {/* Detail */}
@@ -118,7 +119,7 @@ export default async function ProductDetailPage({
                     className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
-                      <Image src={r.image} alt={r.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <Image src={encodeURI(r.images[0])} alt={r.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div className="p-5">
                       <h3 className="font-serif text-lg text-foreground transition-colors group-hover:text-[#14a84b] dark:group-hover:text-[#3ddc84]">

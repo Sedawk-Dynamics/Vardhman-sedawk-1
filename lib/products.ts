@@ -4,7 +4,7 @@ export type Product = {
   category: 'wpc' | 'upvc'
   categoryLabel: string
   desc: string
-  image: string
+  images: string[]
   features: string[]
   applications: string
 }
@@ -16,7 +16,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Engineered Wood Plastic Composite doors that deliver the warmth of natural timber without any of its drawbacks. Built to stay perfectly intact in damp, humid and high-traffic environments where conventional wooden doors fail.',
-    image: '/images/product-wpc-door.jpg',
+    images: ['/products/WPC-Door2.png', '/products/WPC-Door3.png'],
     features: [
       '100% termite-proof and borer-proof',
       'Fully waterproof — ideal for bathrooms and wet areas',
@@ -32,7 +32,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'A precision-extruded replacement for traditional wooden chowkhats, our WPC frames pair perfectly with WPC doors for a complete, rot-free assembly. They will not warp, crack or absorb moisture over years of service.',
-    image: '/images/product-wpc-door.jpg',
+    images: ['/products/WPC-Door-Frames.png', '/products/WPC-Door-Frames (2).png', '/products/WPC-Door-Frames3.png'],
     features: [
       'Immune to termites, fungus and moisture swelling',
       'No seasoning, splitting or warping over time',
@@ -48,7 +48,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Premium outdoor decking built to thrive in the harshest open-air conditions. Delivers the timeless appeal of timber decking with none of the splintering, cracking or annual upkeep.',
-    image: '/images/product-wpc-decking.jpg',
+    images: ['/products/WPC Decking1.jpeg', '/products/WPC Decking2.jpeg'],
     features: [
       'Weatherproof and UV resistant for outdoor use',
       'Anti-slip, splinter-free surface — barefoot friendly',
@@ -64,7 +64,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Weather-resistant exterior and interior cladding that transforms facades with the look of real wood. Engineered to endure rain, sun and temperature swings while keeping its colour and form year after year.',
-    image: '/images/product-wpc-cladding.jpg',
+    images: ['/products/WPC-Cadling1.png', '/products/WPC-Cadling2.png'],
     features: [
       'Excellent weather and UV resistance — fade resistant',
       '100% waterproof, will not rot or attract termites',
@@ -80,7 +80,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'High-density multi-purpose WPC boards that serve as a durable, waterproof substitute for plywood and MDF. A versatile panel that machines, cuts and finishes like wood while resisting water and pests entirely.',
-    image: '/images/product-wpc-boards.jpg',
+    images: ['/products/WPC-Board1.png', '/products/WPC-Board2.png'],
     features: [
       'Waterproof and moisture resistant — no swelling',
       'Termite-proof and rot-proof for long service life',
@@ -96,7 +96,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Decorative WPC jali (lattice) screens that add privacy, ventilation and architectural character to any space. A maintenance-free alternative to carved wooden screens that withstands sun and rain effortlessly.',
-    image: '/images/product-flute-panel.jpg',
+    images: ['/products/WPC jali1.jpeg', '/products/WPC jali2.jpeg', '/products/WPC jali3.jpeg'],
     features: [
       'Intricate patterns without the upkeep of carved wood',
       'Weather, UV and water resistant for outdoor use',
@@ -112,7 +112,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Architectural WPC louvers that shade facades, balconies and windows — cutting heat and glare while adding bold, linear character to elevations. Built to perform outdoors for years with zero upkeep.',
-    image: '/images/product-wpc-cladding.jpg',
+    images: ['/products/WPC Sun shade Louvers.jpeg', '/products/WPC Louvers.jpeg'],
     features: [
       'Reduces solar heat gain, glare and energy costs',
       'Weatherproof, UV-stable and fade resistant',
@@ -128,7 +128,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Versatile WPC profiles and sections engineered as a durable, waterproof alternative to timber battens, rafters and framing — for both interiors and exteriors. Stable, strong and effortless to work with.',
-    image: '/images/product-wpc-flooring.jpg',
+    images: ['/images/product-wpc-flooring.jpg'],
     features: [
       'Waterproof, termite-proof and rot-proof',
       'Dimensionally stable — no warping or cracking',
@@ -144,7 +144,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Decorative WPC mouldings, beadings and trims that deliver the finish of carved wood without warping, cracking or termite damage — the perfect finishing touch for premium interiors.',
-    image: '/images/product-flute-panel.jpg',
+    images: ['/products/wpc-moulding.webp', '/products/Wpc-moulding2.webp'],
     features: [
       'Crisp, detailed profiles that hold their shape',
       'Moisture-proof and termite-proof for a lasting finish',
@@ -160,7 +160,7 @@ export const products: Product[] = [
     category: 'upvc',
     categoryLabel: 'Unplasticised PVC',
     desc: 'Energy-efficient UPVC windows that combine sleek modern aesthetics with superior performance. Their multi-chambered profiles keep interiors comfortable and quiet while standing up to weather without corroding or fading.',
-    image: '/images/product-upvc-window.jpg',
+    images: ['/products/UPVC-Window.webp', '/products/Upvc-window2.jpg'],
     features: [
       'Excellent thermal insulation for energy savings',
       'Significant noise reduction for peaceful interiors',
@@ -176,7 +176,7 @@ export const products: Product[] = [
     category: 'upvc',
     categoryLabel: 'Unplasticised PVC',
     desc: 'High-quality UPVC pipes and fittings engineered for reliable, leak-free fluid handling. A smooth interior bore keeps flow efficient while the corrosion-free material guarantees decades of dependable service.',
-    image: '/images/product-upvc-pipes.jpg',
+    images: ['/products/UPVC-pipes-fitting.webp', '/products/UPVC Pipe Fitting1.jpg'],
     features: [
       'Corrosion-free and chemical resistant',
       'Leak-proof, precision-engineered joints',
