@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { motion } from 'framer-motion'
@@ -8,85 +8,139 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
 
-const products = [
+type ProductItem = {
+  id: number
+  name: string
+  desc: string
+  images: string[]
+  tag: string
+}
+
+const products: ProductItem[] = [
   {
     id: 1,
     name: 'WPC Doors',
     desc: 'Premium WPC doors built for durability, termite & water resistance, and long-lasting performance.',
-    image: '/images/product-wpc-door.jpg',
+    images: ['/images/product-wpc-door.jpg'],
     tag: 'Bestseller',
   },
   {
     id: 2,
     name: 'WPC Frames',
     desc: 'Rot-free WPC door & window frames that never warp, crack or absorb moisture.',
-    image: '/images/product-wpc-door.jpg',
+    images: ['/images/product-wpc-door.jpg'],
     tag: 'Popular',
   },
   {
     id: 3,
     name: 'WPC Decking',
     desc: 'Anti-slip, weather-resistant decking ideal for terraces, poolsides, gardens and rooftops.',
-    image: '/images/product-wpc-decking.jpg',
+    images: ['/products/WPC Decking1.jpeg', '/products/WPC Decking2.jpeg'],
     tag: 'Premium',
   },
   {
     id: 4,
     name: 'WPC Cladding',
     desc: 'Weatherproof WPC cladding that gives facades the warmth of natural wood, maintenance-free.',
-    image: '/images/product-wpc-cladding.jpg',
+    images: ['/images/product-wpc-cladding.jpg'],
     tag: 'Popular',
   },
   {
     id: 5,
     name: 'WPC Boards',
     desc: 'High-density, waterproof WPC boards — a durable substitute for plywood and MDF.',
-    image: '/images/product-wpc-boards.jpg',
+    images: ['/images/product-wpc-boards.jpg'],
     tag: 'Versatile',
   },
   {
     id: 6,
     name: 'WPC Jali',
     desc: 'Decorative WPC jali screens that add privacy and ventilation with zero upkeep.',
-    image: '/images/product-flute-panel.jpg',
+    images: ['/products/WPC jali1.jpeg', '/products/WPC jali2.jpeg', '/products/WPC jali3.jpeg'],
     tag: 'Trending',
   },
   {
     id: 7,
     name: 'WPC Sun Shade Facade Louvers',
     desc: 'Architectural WPC louvers that shade facades, cut heat and glare, and add striking linear character.',
-    image: '/images/product-wpc-cladding.jpg',
+    images: ['/products/WPC Sun shade Louvers.jpeg', '/products/WPC Louvers.jpeg'],
     tag: 'New',
   },
   {
     id: 8,
     name: 'WPC Profiles',
     desc: 'Versatile WPC profiles and sections — a waterproof, termite-proof alternative to timber battens.',
-    image: '/images/product-wpc-flooring.jpg',
+    images: ['/images/product-wpc-flooring.jpg'],
     tag: 'Reliable',
   },
   {
     id: 9,
     name: 'WPC Mouldings',
     desc: 'Decorative WPC mouldings and trims with the finish of carved wood, without the warping.',
-    image: '/images/product-flute-panel.jpg',
+    images: ['/images/product-flute-panel.jpg'],
     tag: 'Premium',
   },
   {
     id: 10,
     name: 'UPVC Windows',
     desc: 'Energy-efficient UPVC windows offering insulation, noise reduction and modern aesthetics.',
-    image: '/images/product-upvc-window.jpg',
+    images: ['/images/product-upvc-window.jpg'],
     tag: 'Featured',
   },
   {
     id: 11,
     name: 'UPVC Pipes & Fittings',
     desc: 'Corrosion-free UPVC pipes & fittings for leak-proof water supply, drainage and irrigation.',
-    image: '/images/product-upvc-pipes.jpg',
+    images: ['/images/product-upvc-pipes.jpg'],
     tag: 'Reliable',
   },
 ]
+
+function CardImages({ images, name, tag }: { images: string[]; name: string; tag: string }) {
+  const [idx, setIdx] = useState(0)
+  const multi = images.length > 1
+
+  useEffect(() => {
+    if (!multi) return
+    const t = setInterval(() => setIdx((i) => (i + 1) % images.length), 3200)
+    return () => clearInterval(t)
+  }, [multi, images.length])
+
+  return (
+    <div className="relative overflow-hidden aspect-[4/3]">
+      {images.map((src, i) => (
+        <Image
+          key={src}
+          src={encodeURI(src)}
+          alt={name}
+          fill
+          className={`object-cover transition-all duration-700 group-hover:scale-105 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+      <span
+        className="absolute top-3 left-3 text-white text-xs font-semibold px-3 py-1 rounded-full"
+        style={{ background: 'linear-gradient(135deg, #14a84b, #1a5dab)' }}
+      >
+        {tag}
+      </span>
+
+      {/* Carousel dots */}
+      {multi && (
+        <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              onClick={() => setIdx(i)}
+              aria-label={`Show image ${i + 1} of ${name}`}
+              className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function ProductsSection() {
   const autoplay = Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })
@@ -152,22 +206,8 @@ export default function ProductsSection() {
                 transition={{ duration: 0.5, delay: i * 0.07 }}
               >
                 <div className="group bg-card rounded-2xl overflow-hidden border border-border hover:shadow-2xl dark:hover:shadow-black/40 transition-all duration-400 hover:-translate-y-1 h-full flex flex-col">
-                  {/* Image */}
-                  <div className="relative overflow-hidden aspect-[4/3]">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span
-                      className="absolute top-3 left-3 text-white text-xs font-semibold px-3 py-1 rounded-full"
-                      style={{ background: 'linear-gradient(135deg, #14a84b, #1a5dab)' }}
-                    >
-                      {product.tag}
-                    </span>
-                  </div>
+                  {/* Image(s) */}
+                  <CardImages images={product.images} name={product.name} tag={product.tag} />
 
                   {/* Content */}
                   <div className="p-5 flex flex-col flex-1">

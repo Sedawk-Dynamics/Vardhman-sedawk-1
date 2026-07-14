@@ -5,40 +5,40 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import AuroraField, { GLASS, GlassCard, Coin } from './aurora-field'
 
-// Esteemed clients. `domain` (when set) loads a live logo from the web; on failure it
-// gracefully falls back to the branded monogram, so a card is never broken.
-type Client = { name: string; abbr: string; domain?: string }
+// Esteemed clients. `logo` points to the real logo file in /public/Logo; on load failure
+// it gracefully falls back to the branded monogram, so a card is never broken.
+type Client = { name: string; abbr: string; logo?: string }
 
 const clients: Client[] = [
-  { name: 'NBCC', abbr: 'NB', domain: 'nbccindia.com' },
-  { name: 'DDA', abbr: 'DDA', domain: 'dda.gov.in' },
-  { name: 'PWD, Delhi', abbr: 'PWD' },
-  { name: 'DTTDC', abbr: 'DT' },
-  { name: 'IDCO, Odisha', abbr: 'ID', domain: 'idco.in' },
-  { name: 'Larsen & Toubro Ltd', abbr: 'L&T', domain: 'larsentoubro.com' },
-  { name: 'Reliance Industries Ltd', abbr: 'RIL', domain: 'ril.com' },
-  { name: 'IOCL', abbr: 'IOC', domain: 'iocl.com' },
-  { name: 'BL Infra Pvt Ltd', abbr: 'BL' },
-  { name: 'Tewatia Construction Pvt Ltd', abbr: 'TC' },
-  { name: 'Signature Global Group', abbr: 'SG', domain: 'signatureglobal.in' },
-  { name: 'Wave City Projects', abbr: 'WC', domain: 'wavecity.in' },
-  { name: 'AGI India', abbr: 'AGI' },
-  { name: 'Ashiana Housing Ltd', abbr: 'AH', domain: 'ashianahousing.com' },
-  { name: 'Royal Green Realty Ltd', abbr: 'RG', domain: 'royalgreenrealty.com' },
-  { name: 'Home & Soul Ltd', abbr: 'HS' },
-  { name: 'Fusion Builtech', abbr: 'FB', domain: 'fusionbuildtech.com' },
-  { name: 'Express Builders', abbr: 'EB' },
-  { name: 'Phoenix Developers, Hyderabad', abbr: 'PD' },
-  { name: 'IIT Guwahati', abbr: 'IIT', domain: 'iitg.ac.in' },
-  { name: 'IIT Tirupati', abbr: 'IIT', domain: 'iittp.ac.in' },
-  { name: 'AIIMS Raipur', abbr: 'AR', domain: 'aiimsraipur.edu.in' },
-  { name: 'AIIMS Bathinda', abbr: 'AB', domain: 'aiimsbathinda.edu.in' },
-  { name: 'AIIMS Darbhanga', abbr: 'AD' },
-  { name: 'Avighna India Ltd, Mumbai', abbr: 'AI' },
-  { name: 'Shishukunj International School, Indore', abbr: 'SI' },
-  { name: 'Sai International School, Bhubaneswar', abbr: 'SA' },
-  { name: 'Utkal Hospital, Bhubaneswar', abbr: 'UH' },
-  { name: 'B P Infra Projects Ltd, Ranchi', abbr: 'BP' },
+  { name: 'NBCC', abbr: 'NB', logo: '/Logo/NBCC/NBCC.jpg' },
+  { name: 'DDA', abbr: 'DDA', logo: '/Logo/DDA/DDA.png' },
+  { name: 'PWD, Delhi', abbr: 'PWD', logo: '/Logo/PWD Delhi/PWD_Delhi.jpg' },
+  { name: 'DTTDC', abbr: 'DT', logo: '/Logo/DTTDC/dtlogo.png' },
+  { name: 'IDCO, Odisha', abbr: 'ID', logo: '/Logo/IDCO Odisha/IDCO_Odisha.jpg' },
+  { name: 'Larsen & Toubro Ltd', abbr: 'L&T', logo: '/Logo/Larsen & Toubro Ltd/Larsen___Toubro_Ltd.jpeg' },
+  { name: 'Reliance Industries Ltd', abbr: 'RIL', logo: '/Logo/Reliance Industries Ltd/Reliance_Industries_Ltd.png' },
+  { name: 'IOCL', abbr: 'IOC', logo: '/Logo/IOCL/IOCL.png' },
+  { name: 'BL Infra Pvt Ltd', abbr: 'BL', logo: '/Logo/BL Infra Pvt Ltd/BL_Infra_Pvt_Ltd.jpg' },
+  { name: 'Tewatia Construction Pvt Ltd', abbr: 'TC', logo: '/Logo/Tewatia Construction/Tewatia_Construction.jpg' },
+  { name: 'Signature Global Group', abbr: 'SG', logo: '/Logo/Signature Global Group/Signature_Global_Group.png' },
+  { name: 'Wave City Projects', abbr: 'WC', logo: '/Logo/Wave City Projects/Wave_City_Projects.png' },
+  { name: 'AGI India', abbr: 'AGI', logo: '/Logo/AGI India/agi_indian.jpg' },
+  { name: 'Ashiana Housing Ltd', abbr: 'AH', logo: '/Logo/Ashiana Housing Ltd/Ashiana_Housing_Ltd.jpg' },
+  { name: 'Royal Green Realty Ltd', abbr: 'RG', logo: '/Logo/Royal Green Realty Ltd/Royal_Green_Realty_Ltd.jpg' },
+  { name: 'Home & Soul Ltd', abbr: 'HS', logo: '/Logo/Home & Soul Ltd/Home___Soul_Ltd.jpg' },
+  { name: 'Fusion Builtech', abbr: 'FB', logo: '/Logo/Fusion Builtech/Fusion_Builtech.png' },
+  { name: 'Express Builders', abbr: 'EB', logo: '/Logo/Express Builders/Express_Builders.jpg' },
+  { name: 'Phoenix Developers, Hyderabad', abbr: 'PD', logo: '/Logo/Phoenix Developers Hyderabad/Phoenix_Developers_Hyderabad.jpg' },
+  { name: 'IIT Guwahati', abbr: 'IIT', logo: '/Logo/IIT Guwahati/IIT_Guwahati.webp' },
+  { name: 'IIT Tirupati', abbr: 'IIT', logo: '/Logo/IIT Tirupati/IIT_Tirupati.webp' },
+  { name: 'AIIMS Raipur', abbr: 'AR', logo: '/Logo/AIIMS Raipur/AIIMS_Raipur.jpg' },
+  { name: 'AIIMS Bathinda', abbr: 'AB', logo: '/Logo/AIIMS Bathinda/AIIMS_Bathinda.jpg' },
+  { name: 'AIIMS Darbhanga', abbr: 'AD', logo: '/Logo/AIIMS Darbhanga/AIIMS_Darbhanga.png' },
+  { name: 'Avighna India Ltd, Mumbai', abbr: 'AI', logo: '/Logo/Avighna India Ltd Mumbai/Avighna_India_Ltd_Mumbai.jpg' },
+  { name: 'Shishukunj International School, Indore', abbr: 'SI', logo: '/Logo/Shishukunj International School Indore/Shishukunj_International_School_Indore.png' },
+  { name: 'Sai International School, Bhubaneswar', abbr: 'SA', logo: '/Logo/Sai International School Bhubaneswar/Sai_International_School_Bhubaneswar.jpg' },
+  { name: 'Utkal Hospital, Bhubaneswar', abbr: 'UH', logo: '/Logo/Utkal Hospital Bhubaneswar/Utkal_Hospital_Bhubaneswar.png' },
+  { name: 'B P Infra Projects Ltd, Ranchi', abbr: 'BP', logo: '/Logo/BP Infra Projects Ltd Ranchi/BP_Infra_Projects_Ltd_Ranchi.png' },
 ]
 
 const testimonials = [
@@ -67,27 +67,24 @@ const stats = [
 
 function ClientCard({ client }: { client: Client }) {
   const [failed, setFailed] = useState(false)
-  const showLogo = client.domain && !failed
+  const showLogo = client.logo && !failed
 
   return (
-    <div className={`flex h-32 flex-col items-center justify-center gap-3 ${GLASS} px-4 py-5`}>
-      <div className="flex h-12 items-center justify-center">
-        {showLogo ? (
-          // eslint-disable-next-line @next/next/no-img-element
+    <div className={`flex h-36 items-center justify-center ${GLASS} p-4`}>
+      {showLogo ? (
+        <div className="flex h-full w-full items-center justify-center rounded-lg bg-white p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`https://logo.clearbit.com/${client.domain}`}
+            src={encodeURI(client.logo!)}
             alt={`${client.name} logo`}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="max-h-11 max-w-[130px] object-contain"
+            className="max-h-full max-w-full object-contain"
           />
-        ) : (
-          <Coin abbr={client.abbr} size={46} />
-        )}
-      </div>
-      <span className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-foreground/80">
-        {client.name}
-      </span>
+        </div>
+      ) : (
+        <Coin abbr={client.abbr} size={72} />
+      )}
     </div>
   )
 }
