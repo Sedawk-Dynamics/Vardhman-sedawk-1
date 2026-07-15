@@ -16,7 +16,7 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
       transition={{ duration: 0.5, delay: i * 0.06 }}
     >
       {/* Image(s) */}
-      <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-[4/3]">
+      <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-[4/5] bg-[#f0ede6] dark:bg-[#0f1d31]">
         <ProductImageCarousel
           images={product.images}
           alt={product.name}

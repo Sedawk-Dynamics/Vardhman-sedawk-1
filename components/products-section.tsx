@@ -21,14 +21,14 @@ const products: ProductItem[] = [
     id: 1,
     name: 'WPC Doors',
     desc: 'Premium WPC doors built for durability, termite & water resistance, and long-lasting performance.',
-    images: ['/products/WPC-Door2.png', '/products/WPC-Door3.png'],
+    images: ['/products/WPC-Door1.jpeg', '/products/WPC-Door2.jpeg'],
     tag: 'Bestseller',
   },
   {
     id: 2,
     name: 'WPC Frames',
     desc: 'Rot-free WPC door & window frames that never warp, crack or absorb moisture.',
-    images: ['/products/WPC-Door-Frames.png', '/products/WPC-Door-Frames (2).png', '/products/WPC-Door-Frames3.png'],
+    images: ['/products/WPC Frames1.jpeg', '/products/WPC Frames2.jpeg'],
     tag: 'Popular',
   },
   {
@@ -49,7 +49,7 @@ const products: ProductItem[] = [
     id: 5,
     name: 'WPC Boards',
     desc: 'High-density, waterproof WPC boards — a durable substitute for plywood and MDF.',
-    images: ['/products/WPC-Board1.png', '/products/WPC-Board2.png'],
+    images: ['/products/WPC Boards1.jpeg', '/products/WPC Boards2.jpeg'],
     tag: 'Versatile',
   },
   {
@@ -107,14 +107,14 @@ function CardImages({ images, name, tag }: { images: string[]; name: string; tag
   }, [multi, images.length])
 
   return (
-    <div className="relative overflow-hidden aspect-[4/3]">
+    <div className="relative overflow-hidden aspect-[4/5] bg-[#f0ede6] dark:bg-[#0f1d31]">
       {images.map((src, i) => (
         <Image
           key={src}
           src={encodeURI(src)}
           alt={name}
           fill
-          className={`object-cover transition-all duration-700 group-hover:scale-105 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
+          className={`object-contain transition-all duration-700 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -199,7 +199,7 @@ export default function ProductsSection() {
             {products.map((product, i) => (
               <motion.div
                 key={product.id}
-                className="flex-none w-[80vw] sm:w-[48%] lg:w-[30%] xl:w-[23%]"
+                className="flex-none w-[85vw] sm:w-[60%] lg:w-[42%] xl:w-[31%]"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

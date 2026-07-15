@@ -38,7 +38,7 @@ export default function ProductImageCarousel({
           alt={alt}
           fill
           priority={priority && i === 0}
-          className={`object-cover transition-opacity duration-700 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
+          className={`object-contain transition-opacity duration-700 ${i === idx ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
       {overlay}

@@ -53,7 +53,7 @@ export default async function ProductDetailPage({
 
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
               {/* Image(s) */}
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-[#f0ede6] dark:bg-[#0f1d31]">
                 <ProductImageCarousel images={product.images} alt={product.name} priority />
               </div>
 

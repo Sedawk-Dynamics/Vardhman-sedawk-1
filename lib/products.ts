@@ -16,7 +16,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Engineered Wood Plastic Composite doors that deliver the warmth of natural timber without any of its drawbacks. Built to stay perfectly intact in damp, humid and high-traffic environments where conventional wooden doors fail.',
-    images: ['/products/WPC-Door2.png', '/products/WPC-Door3.png'],
+    images: ['/products/WPC-Door1.jpeg', '/products/WPC-Door2.jpeg'],
     features: [
       '100% termite-proof and borer-proof',
       'Fully waterproof — ideal for bathrooms and wet areas',
@@ -32,7 +32,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'A precision-extruded replacement for traditional wooden chowkhats, our WPC frames pair perfectly with WPC doors for a complete, rot-free assembly. They will not warp, crack or absorb moisture over years of service.',
-    images: ['/products/WPC-Door-Frames.png', '/products/WPC-Door-Frames (2).png', '/products/WPC-Door-Frames3.png'],
+    images: ['/products/WPC Frames1.jpeg', '/products/WPC Frames2.jpeg'],
     features: [
       'Immune to termites, fungus and moisture swelling',
       'No seasoning, splitting or warping over time',
@@ -80,7 +80,7 @@ export const products: Product[] = [
     category: 'wpc',
     categoryLabel: 'Wood Plastic Composite',
     desc: 'High-density multi-purpose WPC boards that serve as a durable, waterproof substitute for plywood and MDF. A versatile panel that machines, cuts and finishes like wood while resisting water and pests entirely.',
-    images: ['/products/WPC-Board1.png', '/products/WPC-Board2.png'],
+    images: ['/products/WPC Boards1.jpeg', '/products/WPC Boards2.jpeg'],
     features: [
       'Waterproof and moisture resistant — no swelling',
       'Termite-proof and rot-proof for long service life',
