@@ -1,9 +1,42 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Clock, Navigation } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Navigation, CheckCircle2, AlertCircle } from 'lucide-react'
+
+const WEB3FORMS_KEY = '853217fb-f9a7-4925-a37f-42891dc7fb5d'
 
 export default function ContactSection() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    setStatus('sending')
+
+    const formData = new FormData(form)
+    formData.append('access_key', WEB3FORMS_KEY)
+    formData.append('subject', 'New enquiry from BVW website')
+    formData.append('from_name', 'BVW India Website')
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      })
+      const data = await res.json()
+      if (data.success) {
+        setStatus('success')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
+  }
+
   return (
     <section id="contact" className="py-24 md:py-32 bg-[#f5f2ec] dark:bg-[#0a1322]">
       <div className="max-w-7xl mx-auto px-6">
@@ -104,13 +137,18 @@ export default function ContactSection() {
             transition={{ duration: 0.7 }}
           >
             <h3 className="font-semibold text-xl text-foreground mb-6">Send an Enquiry</h3>
-            <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+              {/* Honeypot (spam protection) */}
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="fname" className="text-sm font-medium text-foreground">Full Name</label>
                   <input
                     id="fname"
+                    name="name"
                     type="text"
+                    required
                     placeholder="Your name"
                     className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground transition-all"
                   />
@@ -119,6 +157,7 @@ export default function ContactSection() {
                   <label htmlFor="phone" className="text-sm font-medium text-foreground">Phone</label>
                   <input
                     id="phone"
+                    name="phone"
                     type="tel"
                     placeholder="+91 00000 00000"
                     className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground transition-all"
@@ -129,7 +168,9 @@ export default function ContactSection() {
                 <label htmlFor="email" className="text-sm font-medium text-foreground">Email</label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
+                  required
                   placeholder="your@email.com"
                   className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground transition-all"
                 />
@@ -138,6 +179,7 @@ export default function ContactSection() {
                 <label htmlFor="product" className="text-sm font-medium text-foreground">Product of Interest</label>
                 <select
                   id="product"
+                  name="product"
                   className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground transition-all"
                 >
                   <option value="">Select a product...</option>
@@ -159,17 +201,33 @@ export default function ContactSection() {
                 <label htmlFor="message" className="text-sm font-medium text-foreground">Message</label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={4}
+                  required
                   placeholder="Tell us about your project requirements..."
                   className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground resize-none transition-all"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-[#14a84b] text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-[#0f8a3c] transition-all hover:shadow-lg hover:shadow-[#14a84b]/20"
+                disabled={status === 'sending'}
+                className="w-full bg-[#14a84b] text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-[#0f8a3c] transition-all hover:shadow-lg hover:shadow-[#14a84b]/20 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Send Enquiry
+                {status === 'sending' ? 'Sending…' : 'Send Enquiry'}
               </button>
+
+              {status === 'success' && (
+                <p className="flex items-center gap-2 text-sm font-medium text-[#14a84b] dark:text-[#3ddc84]">
+                  <CheckCircle2 size={16} />
+                  Thank you! Your enquiry has been sent — we&apos;ll get back to you shortly.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400">
+                  <AlertCircle size={16} />
+                  Something went wrong. Please try again or email us directly.
+                </p>
+              )}
             </form>
           </motion.div>
         </div>

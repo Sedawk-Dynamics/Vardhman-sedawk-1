@@ -139,6 +139,22 @@ export const products: Product[] = [
     applications: 'Battens, rafters, framing, ceiling sections, pergolas and structural detailing.',
   },
   {
+    slug: 'wpc-hollow-profiles',
+    name: 'WPC Hollow Profiles',
+    category: 'wpc',
+    categoryLabel: 'Wood Plastic Composite',
+    desc: 'Lightweight WPC hollow profiles that deliver the strength of solid sections at a lower weight and cost. Their hollow-core design keeps handling easy while staying fully waterproof, termite-proof and dimensionally stable.',
+    images: ['/products/WPC Hollow Profiles1.jpeg', '/products/WPC Hallow Profiles2.jpeg'],
+    features: [
+      'Hollow-core design — strong yet lightweight',
+      '100% waterproof and termite-proof',
+      'Dimensionally stable — no warping or cracking',
+      'Cost-effective alternative to solid timber sections',
+      'Recyclable, eco-friendly and low maintenance',
+    ],
+    applications: 'Door and window sections, partitions, framing, panelling and structural detailing.',
+  },
+  {
     slug: 'wpc-mouldings',
     name: 'WPC Mouldings',
     category: 'wpc',

@@ -1,8 +1,19 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Manrope, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import WhatsAppButton from '@/components/whatsapp-button'
+import JsonLd from '@/components/json-ld'
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  OG_IMAGE,
+  organizationJsonLd,
+  websiteJsonLd,
+  localBusinessJsonLd,
+} from '@/lib/seo'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -17,19 +28,53 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'BVW | Vardhman Composites India — Save Green, Live Green',
-  description:
-    'Vardhman Composites India manufactures premium WPC building solutions, energy-efficient UPVC windows and UPVC pipes & fittings under the BVW brand. Trusted by architects, builders, and contractors across India.',
-  keywords:
-    'WPC door, WPC frames, WPC cladding, WPC decking, WPC boards, WPC jali, WPC profiles, UPVC windows, UPVC pipes & fittings, composite profiles, BVW, Vardhman Composites',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'BVW | Vardhman Composites India — Save Green, Live Green',
+    template: '%s | BVW — Vardhman Composites India',
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'Vardhman Composites India Pvt. Ltd.' }],
+  creator: 'Vardhman Composites India Pvt. Ltd.',
+  publisher: 'Vardhman Composites India Pvt. Ltd.',
+  category: 'Building Materials',
+  alternates: { canonical: '/' },
+  formatDetection: { telephone: true, email: true, address: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     title: 'BVW | Vardhman Composites India',
-    description:
-      'Premium WPC & UPVC solutions — Save Green, Live Green',
+    description: 'Premium WPC & UPVC solutions — Save Green, Live Green',
+    url: '/',
     siteName: 'BVW India',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BVW | Vardhman Composites India',
+    description: 'Premium WPC & UPVC solutions — Save Green, Live Green',
+    images: [OG_IMAGE],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#14a84b' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a1322' },
+  ],
 }
 
 export default function RootLayout({
@@ -44,6 +89,7 @@ export default function RootLayout({
       className={`${manrope.variable} ${playfair.variable}`}
     >
       <body className="font-sans antialiased bg-background">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import PageHero from '@/components/page-hero'
 import AboutPageContent from '@/components/about-page-content'
 import MissionVisionSection from '@/components/mission-vision-section'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Us | BVW — Vardhman Composites India',
+export const metadata = buildMetadata({
+  title: 'About Us',
   description:
     'Learn about Vardhman Composites India (BVW) — our story, journey, values and commitment to sustainable WPC & UPVC building solutions since 2010.',
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (

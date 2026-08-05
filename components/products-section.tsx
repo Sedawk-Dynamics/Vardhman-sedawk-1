@@ -74,6 +74,13 @@ const products: ProductItem[] = [
     tag: 'Reliable',
   },
   {
+    id: 12,
+    name: 'WPC Hollow Profiles',
+    desc: 'Lightweight WPC hollow profiles — strong, waterproof and termite-proof sections at a lower weight and cost.',
+    images: ['/products/WPC Hollow Profiles1.jpeg', '/products/WPC Hallow Profiles2.jpeg'],
+    tag: 'New',
+  },
+  {
     id: 9,
     name: 'WPC Mouldings',
     desc: 'Decorative WPC mouldings and trims with the finish of carved wood, without the warping.',

@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import PageHero from '@/components/page-hero'
 import ContactSection from '@/components/contact-section'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contact Us | BVW — Vardhman Composites India',
+export const metadata = buildMetadata({
+  title: 'Contact Us',
   description:
     'Get in touch with BVW for product enquiries, custom orders, bulk supply and partnership opportunities. Call, email or send us a message.',
-}
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (

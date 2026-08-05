@@ -6,7 +6,9 @@ import { Check, ArrowLeft, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import ProductImageCarousel from '@/components/product-image-carousel'
+import JsonLd from '@/components/json-ld'
 import { products, getProduct, productWhatsApp } from '@/lib/products'
+import { buildMetadata, productJsonLd, breadcrumbJsonLd } from '@/lib/seo'
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }))
@@ -19,11 +21,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const product = getProduct(slug)
-  if (!product) return { title: 'Product | BVW — Vardhman Composites India' }
-  return {
-    title: `${product.name} | BVW — Vardhman Composites India`,
+  if (!product) return { title: 'Product' }
+  return buildMetadata({
+    title: product.name,
     description: product.desc,
-  }
+    path: `/products/${product.slug}`,
+    image: product.images[0],
+  })
 }
 
 export default async function ProductDetailPage({
@@ -39,6 +43,22 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          productJsonLd({
+            name: product.name,
+            description: product.desc,
+            images: product.images,
+            slug: product.slug,
+            category: product.categoryLabel,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Products', path: '/products' },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
       <main>
         <section className="bg-[#f5f2ec] py-16 dark:bg-[#0a1322] md:py-24">
