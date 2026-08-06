@@ -114,7 +114,7 @@ export default function Navbar() {
         }`}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 2.5 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20">
           <Link href="/" className="flex items-center" onClick={closeMobile}>
