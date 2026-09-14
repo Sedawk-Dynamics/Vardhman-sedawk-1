@@ -36,7 +36,12 @@ export const ORG = {
   country: 'IN',
   latitude: 29.6857,
   longitude: 76.9905,
-  sameAs: ['https://instagram.com/bvwindia'],
+  sameAs: [
+    'https://instagram.com/bvwindia',
+    'https://www.facebook.com/bvwindiaa',
+    'https://x.com/BvwIndia',
+    'https://www.linkedin.com/company/bvwindia/',
+  ],
 }
 
 type BuildArgs = {
