@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check, ArrowLeft, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Check, ArrowLeft, MapPin, MessageCircle, Phone, Download } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import ProductImageCarousel from '@/components/product-image-carousel'
@@ -120,6 +120,18 @@ export default async function ProductDetailPage({
                     <Phone size={16} />
                     Get a Quote
                   </Link>
+                  {product.brochure && (
+                    <a
+                      href={encodeURI(product.brochure)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className="flex items-center justify-center gap-2 rounded-full border border-[#0e1c2f] px-7 py-3.5 text-sm font-semibold text-[#0e1c2f] transition-colors hover:bg-[#0e1c2f] hover:text-white dark:border-[#3ddc84] dark:text-[#3ddc84] dark:hover:bg-[#3ddc84] dark:hover:text-[#0a1322]"
+                    >
+                      <Download size={16} />
+                      Download Brochure
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

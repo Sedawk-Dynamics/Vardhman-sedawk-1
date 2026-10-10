@@ -5,6 +5,8 @@ export type Product = {
   categoryLabel: string
   desc: string
   images: string[]
+  /** Path to the product brochure PDF in /public/pdf, if one exists */
+  brochure?: string
   features: string[]
   applications: string
 }
@@ -17,6 +19,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Engineered Wood Plastic Composite doors that deliver the warmth of natural timber without any of its drawbacks. Built to stay perfectly intact in damp, humid and high-traffic environments where conventional wooden doors fail.',
     images: ['/products/WPC-Door1.jpeg', '/products/WPC-Door2.jpeg'],
+    brochure: '/pdf/WPC DOORS.pdf',
     features: [
       '100% termite-proof and borer-proof',
       'Fully waterproof — ideal for bathrooms and wet areas',
@@ -33,6 +36,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'A precision-extruded replacement for traditional wooden chowkhats, our WPC frames pair perfectly with WPC doors for a complete, rot-free assembly. They will not warp, crack or absorb moisture over years of service.',
     images: ['/products/WPC Frames1.jpeg', '/products/WPC Frames2.jpeg'],
+    brochure: '/pdf/WPC DOOR FRAMES.pdf',
     features: [
       'Immune to termites, fungus and moisture swelling',
       'No seasoning, splitting or warping over time',
@@ -49,6 +53,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Premium outdoor decking built to thrive in the harshest open-air conditions. Delivers the timeless appeal of timber decking with none of the splintering, cracking or annual upkeep.',
     images: ['/products/WPC Decking1.jpeg', '/products/WPC Decking2.jpeg'],
+    brochure: '/pdf/WPC DECKING.pdf',
     features: [
       'Weatherproof and UV resistant for outdoor use',
       'Anti-slip, splinter-free surface — barefoot friendly',
@@ -65,6 +70,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Weather-resistant exterior and interior cladding that transforms facades with the look of real wood. Engineered to endure rain, sun and temperature swings while keeping its colour and form year after year.',
     images: ['/products/WPC-Cadling1.png', '/products/WPC-Cadling2.png'],
+    brochure: '/pdf/WPC CLADDING.pdf',
     features: [
       'Excellent weather and UV resistance — fade resistant',
       '100% waterproof, will not rot or attract termites',
@@ -81,6 +87,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'High-density multi-purpose WPC boards that serve as a durable, waterproof substitute for plywood and MDF. A versatile panel that machines, cuts and finishes like wood while resisting water and pests entirely.',
     images: ['/products/WPC Boards1.jpeg', '/products/WPC Boards2.jpeg'],
+    brochure: '/pdf/WPC BOARD.pdf',
     features: [
       'Waterproof and moisture resistant — no swelling',
       'Termite-proof and rot-proof for long service life',
@@ -97,6 +104,7 @@ export const products: Product[] = [
     categoryLabel: 'Wood Plastic Composite',
     desc: 'Decorative WPC jali (lattice) screens that add privacy, ventilation and architectural character to any space. A maintenance-free alternative to carved wooden screens that withstands sun and rain effortlessly.',
     images: ['/products/WPC jali1.jpeg', '/products/WPC jali2.jpeg', '/products/WPC jali3.jpeg'],
+    brochure: '/pdf/WPC JALI.pdf',
     features: [
       'Intricate patterns without the upkeep of carved wood',
       'Weather, UV and water resistant for outdoor use',
