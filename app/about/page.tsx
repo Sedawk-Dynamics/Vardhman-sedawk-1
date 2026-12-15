@@ -6,9 +6,9 @@ import MissionVisionSection from '@/components/mission-vision-section'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'About Us',
+  title: 'About Us — WPC & UPVC Manufacturer in Karnal',
   description:
-    'Learn about Vardhman Composites India (BVW) — our story, journey, values and commitment to sustainable WPC & UPVC building solutions since 2010.',
+    'Learn how BVW grew from UPVC manufacturing into a WPC and UPVC supplier with a Karnal facility, 500+ completed projects and customers across India and abroad.',
   path: '/about',
 })
 

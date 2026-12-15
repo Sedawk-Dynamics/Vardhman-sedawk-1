@@ -12,10 +12,12 @@ import {
 } from 'lucide-react'
 
 const journey = [
-  { year: '2010', text: 'Founded by Navneet Jain in Karnal, Haryana, with a vision for sustainable building materials.' },
-  { year: '2015', text: 'Expanded the WPC product line with advanced, in-house manufacturing capabilities.' },
-  { year: '2019', text: 'Launched the UPVC pipes & fittings division under the BVW brand.' },
-  { year: '2024', text: 'Grew to a pan-India presence with 800+ tonnes of monthly production capacity.' },
+  { year: '2000', title: 'The Beginning', text: 'Started with a UPVC manufacturing unit, laying the foundation for our journey in building materials.' },
+  { year: '2005', title: 'Expanding UPVC', text: 'Strengthened our UPVC manufacturing capabilities and continued expanding production.' },
+  { year: '2010', title: 'Entering WPC', text: 'Expanded into WPC manufacturing and launched BVW — Best Value Wood, with a vision to create a better alternative to conventional wood.' },
+  { year: '2015', title: 'Growing WPC', text: 'Expanded our WPC capabilities and explored new applications and possibilities.' },
+  { year: '2017', title: 'Karnal', text: 'Shifted our WPC manufacturing operations to Karnal, Haryana, creating the foundation for the next phase of growth.' },
+  { year: '2026', title: 'Building What’s Next', text: 'Today, BVW offers a growing portfolio of WPC and UPVC solutions, backed by 800 tonnes/month manufacturing capacity, 500+ projects and a growing presence across India and international markets.' },
 ]
 
 const benefits = [
@@ -25,11 +27,6 @@ const benefits = [
   { icon: Sparkles, title: 'Low Maintenance', desc: 'No polishing, painting or sealing — just wipe clean and it lasts for years.' },
   { icon: Leaf, title: 'Eco-Friendly', desc: 'Recyclable, tree-saving composites that cut waste — Save Green, Live Green.' },
   { icon: Hammer, title: 'Durable & Long-Lasting', desc: 'High-density material built for strength, stability and a long service life.' },
-]
-
-const team = [
-  { name: 'Navneet Jain', role: 'Founder & COO' },
-  { name: 'Nidhi Tandon', role: 'Chief Marketing Officer' },
 ]
 
 export default function AboutPageContent() {
@@ -48,7 +45,7 @@ export default function AboutPageContent() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image src="/images/about-bg.jpg" alt="Vardhman Composites manufacturing" fill className="object-cover" />
               <div className="absolute bottom-6 left-6 rounded-xl bg-[#0e1c2f]/90 px-6 py-4 backdrop-blur-sm">
-                <p className="text-3xl font-bold leading-none text-white">15+</p>
+                <p className="text-3xl font-bold leading-none text-white">16+</p>
                 <p className="mt-1 text-xs text-white/60">Years of Excellence</p>
               </div>
             </div>
@@ -64,29 +61,53 @@ export default function AboutPageContent() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            <span className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#14a84b] dark:text-[#3ddc84]">
-              <span className="h-px w-8 bg-current" />
-              Who We Are
-            </span>
-            <h2 className="mb-5 font-serif text-3xl text-foreground md:text-4xl">
-              A Trusted Name in <span className="text-[#14a84b] dark:text-[#3ddc84]">WPC &amp; UPVC</span> Solutions
-            </h2>
+            <h2 className="mb-5 font-serif text-3xl text-foreground md:text-4xl">Who Are We</h2>
             <p className="mb-5 leading-relaxed text-muted-foreground">
-              Vardhman Composites India Pvt. Ltd. is a leading manufacturer of premium Wood Plastic
-              Composite (WPC) profiles and UPVC pipes &amp; fittings, marketed under the trusted{' '}
-              <span className="font-semibold text-foreground">BVW</span> brand. Founded in 2010 by
-              Navneet Jain in Karnal, Haryana, the company was built on a simple belief — that modern
-              construction deserves materials that are stronger, smarter and kinder to the environment.
+              BVW (Best Value Wood) was established in 2010 with a clear purpose — to help
+              preserve the environment by creating a better alternative to conventional wood. As a
+              pioneer in WPC, BVW has built its journey around the belief that modern spaces can
+              achieve the look, functionality and versatility of wood without relying entirely on
+              natural wood. Save Green Live Green is the philosophy that represents this purpose
+              and continues to guide the brand.
             </p>
             <p className="mb-5 leading-relaxed text-muted-foreground">
-              With advanced in-house manufacturing and a capacity of over 800 tonnes per month, we serve
-              architects, builders, contractors, dealers and government projects across India and
-              international markets. Every product we make is engineered to deliver the warmth and beauty
-              of natural wood — without the rot, termites or constant upkeep.
+              With 16+ years of experience in WPC and 26+ years of experience in UPVC,
+              BVW has developed extensive experience in manufacturing solutions for modern
+              interior, exterior and building applications. Our product portfolio includes WPC
+              Doors, WPC Door Frames, WPC Decking, WPC Cladding, WPC Boards, WPC
+              Jali, WPC Sunshades, Façade Louvers, WPC Profiles, WPC Hollow Profiles,
+              WPC Mouldings, UPVC Windows, and UPVC Pipes &amp; Fittings.
             </p>
-            <p className="leading-relaxed text-muted-foreground">
-              Guided by our promise of <span className="font-semibold text-foreground">“Save Green, Live Green”</span>,
-              we combine strength, aesthetics and sustainability to build a greener tomorrow.
+            <p className="mb-5 leading-relaxed text-muted-foreground">
+              Our manufacturing facility in Karnal, Haryana has a manufacturing capacity of 800
+              tonnes per month, enabling us to cater to the requirements of our growing market.
+              With ISO certification and a focus on quality and consistency, we continue to
+              manufacture products designed for a wide range of applications and backed by
+              warranty.
+            </p>
+            <p className="mb-5 leading-relaxed text-muted-foreground">
+              Over the years, BVW has completed 500+ projects and developed a growing
+              network of dealers and distributors across Pan India. Our products are also
+              exported to international markets including Europe, Singapore and Canada. This
+              growing presence reflects the trust placed in BVW by customers and business
+              partners across different markets.
+            </p>
+            <p className="mb-5 leading-relaxed text-muted-foreground">
+              Today, BVW is more than a WPC brand. We are building a WPC, interior, exterior
+              and UPVC solutions brand with a larger ambition — to make BVW a household
+              name for wood-replacement solutions. Our vision is to become the name people
+              think of when looking for an alternative to wood, offering solutions that combine
+              the appeal of wood with the advantages of modern materials.
+            </p>
+            <p className="mb-5 leading-relaxed text-muted-foreground">
+              At BVW, our journey is driven by the same purpose with which we began: to create
+              better alternatives, preserve the environment and contribute towards a future
+              where choosing an alternative to conventional wood is a natural choice.
+            </p>
+            <p className="font-semibold text-foreground">
+              BVW — Best Value Wood
+              <br />
+              Save Green Live Green
             </p>
           </motion.div>
         </div>
@@ -110,7 +131,7 @@ export default function AboutPageContent() {
             <h2 className="font-serif text-3xl text-foreground md:text-4xl">Milestones That Define Us</h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {journey.map((m, i) => (
               <motion.div
                 key={m.year}
@@ -126,6 +147,7 @@ export default function AboutPageContent() {
                 >
                   {m.year}
                 </div>
+                <h3 className="mb-2 text-lg font-semibold text-foreground">{m.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{m.text}</p>
               </motion.div>
             ))}
@@ -169,47 +191,6 @@ export default function AboutPageContent() {
                 </div>
                 <h3 className="mb-2 text-lg font-semibold text-foreground">{v.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our team (brief) */}
-      <section id="team" className="scroll-mt-24 bg-[#f5f2ec] py-20 dark:bg-[#0a1322] md:py-28">
-        <div className="mx-auto max-w-5xl px-6">
-          <motion.div
-            className="mb-12 text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#14a84b] dark:text-[#3ddc84]">
-              <span className="h-px w-8 bg-current" />
-              Our People
-              <span className="h-px w-8 bg-current" />
-            </span>
-            <h2 className="mb-4 font-serif text-3xl text-foreground md:text-4xl">The Team Behind BVW</h2>
-            <p className="mx-auto max-w-2xl leading-relaxed text-muted-foreground">
-              BVW is powered by a close-knit team of professionals led by founder Navneet Jain. From advanced
-              manufacturing and quality control to marketing, key accounts and customer support, every member
-              shares one commitment — delivering durable, sustainable solutions and dependable service.
-            </p>
-          </motion.div>
-
-          <div className="mx-auto grid max-w-xl grid-cols-1 gap-5 sm:grid-cols-2">
-            {team.map((m, i) => (
-              <motion.div
-                key={m.name}
-                className="rounded-xl border border-border bg-card px-6 py-6 text-center"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-              >
-                <p className="text-sm font-semibold text-foreground">{m.name}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{m.role}</p>
               </motion.div>
             ))}
           </div>

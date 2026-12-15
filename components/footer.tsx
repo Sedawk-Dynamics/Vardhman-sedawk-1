@@ -1,11 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Phone, Mail, MapPin, Instagram, Navigation } from 'lucide-react'
-
-const products = [
-  'WPC Doors', 'WPC Frames', 'WPC Decking', 'WPC Cladding', 'WPC Boards',
-  'WPC Jali', 'WPC Sun Shade Facade Louvers', 'WPC Profiles', 'WPC Mouldings', 'UPVC Windows', 'UPVC Pipes & Fittings',
-]
+import { products } from '@/lib/products'
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -14,7 +10,7 @@ const quickLinks = [
   { label: 'Industries', href: '/industries' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Clients', href: '/clients' },
-  { label: 'Our Team', href: '/about#team' },
+  { label: 'Downloads', href: '/downloads' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -110,10 +106,10 @@ export default function Footer() {
             <h3 className="text-sm font-semibold tracking-widest uppercase text-white/40 mb-5">Our Products</h3>
             <ul className="space-y-2.5">
               {products.map((p) => (
-                <li key={p}>
-                  <Link href="/products" className="text-white/70 text-sm flex items-center gap-2 hover:text-[#14a84b] transition-colors">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#1a5dab] inline-block" />
-                    {p}
+                <li key={p.slug}>
+                  <Link href={`/products/${p.slug}`} className="text-white/70 text-sm flex items-center gap-2 hover:text-[#14a84b] transition-colors">
+                    <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#1a5dab] inline-block" />
+                    {p.name}
                   </Link>
                 </li>
               ))}

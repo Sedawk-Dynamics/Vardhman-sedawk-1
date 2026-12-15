@@ -64,8 +64,8 @@ export default function ContactSection() {
           {/* Contact info */}
           <motion.div
             className="flex flex-col gap-6"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
@@ -130,9 +130,9 @@ export default function ContactSection() {
 
           {/* Contact form */}
           <motion.div
-            className="bg-card rounded-2xl p-8 border border-border shadow-sm"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            className="bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >

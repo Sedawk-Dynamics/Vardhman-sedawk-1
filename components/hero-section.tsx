@@ -111,7 +111,7 @@ export default function HeroSection() {
 
           {/* CTAs */}
           <motion.div
-            className="flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+            className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.66, ease }}

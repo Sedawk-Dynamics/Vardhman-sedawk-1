@@ -60,6 +60,8 @@ export function buildMetadata({
   image = OG_IMAGE,
   keywords,
 }: BuildArgs): Metadata {
+  const imageUrl = new URL(image, SITE_URL).href
+
   return {
     title,
     description,
@@ -72,13 +74,13 @@ export function buildMetadata({
       siteName: SITE_SHORT_NAME,
       locale: 'en_IN',
       type: 'website',
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
+      images: [{ url: imageUrl, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [image],
+      images: [imageUrl],
     },
   }
 }

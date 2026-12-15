@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Check, ArrowRight, FileText, MessageCircle } from 'lucide-react'
+import { Check, ArrowRight, FileText, MessageCircle, Download } from 'lucide-react'
 import { wpcProducts, upvcProducts, productWhatsApp, type Product } from '@/lib/products'
 import ProductImageCarousel from '@/components/product-image-carousel'
 
@@ -16,13 +16,19 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
       transition={{ duration: 0.5, delay: i * 0.06 }}
     >
       {/* Image(s) */}
-      <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-[4/5] bg-[#f0ede6] dark:bg-[#0f1d31]">
+      <div className="relative overflow-hidden aspect-[4/5] bg-[#f0ede6] dark:bg-[#0f1d31]">
         <ProductImageCarousel
           images={product.images}
           alt={product.name}
-          overlay={<div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />}
+          overlay={
+            <Link
+              href={`/products/${product.slug}`}
+              aria-label={`View ${product.name}`}
+              className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            />
+          }
         />
-      </Link>
+      </div>
 
       {/* Content */}
       <div className="p-6 flex flex-col flex-1">
@@ -43,13 +49,13 @@ function ProductCard({ product, i }: { product: Product; i: number }) {
         </ul>
 
         {/* Actions */}
-        <div className="mt-auto flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
+        <div className="mt-auto grid auto-rows-fr gap-3 border-t border-border pt-5 min-[370px]:grid-cols-2 [&>a]:min-h-11 [&>a]:text-center [&>a>svg]:shrink-0">
           <Link
             href={`/products/${product.slug}`}
             className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#14a84b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c]"
           >
             <FileText size={15} />
-            View Catalogue
+            View Details
           </Link>
           <a
             href={productWhatsApp(product.name)}
@@ -92,6 +98,13 @@ export default function ProductsPageContent() {
               to outperform conventional wood and metal. Every product is termite-proof, waterproof and
               built for a lifetime of low-maintenance performance — beautiful, durable and kind to the planet.
             </p>
+            <Link
+              href="/downloads"
+              className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0f8a3c] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e1c2f]"
+            >
+              <Download size={16} aria-hidden="true" />
+              Browse Brochures
+            </Link>
           </motion.div>
         </div>
       </section>

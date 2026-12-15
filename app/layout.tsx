@@ -30,8 +30,8 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'BVW | Vardhman Composites India — Save Green, Live Green',
-    template: '%s | BVW — Vardhman Composites India',
+    default: 'WPC & UPVC Manufacturer in India | BVW',
+    template: '%s | BVW',
   },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: 'BVW India',
     locale: 'en_IN',
     type: 'website',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+    images: [{ url: OG_IMAGE, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -84,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${manrope.variable} ${playfair.variable}`}
     >

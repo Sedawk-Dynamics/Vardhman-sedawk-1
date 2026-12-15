@@ -7,7 +7,7 @@ import Image from 'next/image'
 /**
  * Renders one or more product images inside a `relative` parent (the parent
  * must set position/aspect/overflow). Multiple images auto-crossfade and get
- * clickable dots. Safe to place inside a <Link> — dot clicks don't navigate.
+ * clickable dots. Use an overlay link to keep the dots independently interactive.
  */
 export default function ProductImageCarousel({
   images,
@@ -47,11 +47,8 @@ export default function ProductImageCarousel({
           {images.map((src, i) => (
             <button
               key={src}
-              onClick={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                setIdx(i)
-              }}
+              type="button"
+              onClick={() => setIdx(i)}
               aria-label={`Show image ${i + 1} of ${alt}`}
               className={`h-1.5 rounded-full transition-all ${
                 i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'

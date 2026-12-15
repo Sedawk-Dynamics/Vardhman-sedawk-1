@@ -18,7 +18,6 @@ const navItems: NavItem[] = [
     children: [
       { label: 'Our Story', href: '/about' },
       { label: 'Mission & Vision', href: '/about#mission' },
-      { label: 'Our Team', href: '/about#team' },
     ],
   },
   {
@@ -33,6 +32,7 @@ const navItems: NavItem[] = [
   { label: 'Industries', href: '/industries' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Clients', href: '/clients' },
+  { label: 'Downloads', href: '/downloads' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -128,7 +128,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
             {navItems.map((item) => (
               <div key={item.label} className="group relative">
                 <Link
@@ -142,7 +142,7 @@ export default function Navbar() {
                 </Link>
 
                 {item.children && (
-                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     <div className="min-w-[210px] rounded-xl border border-border bg-card p-2 shadow-xl">
                       {item.children.map((child) => (
                         <Link
@@ -165,15 +165,16 @@ export default function Navbar() {
             <ThemeToggle />
             <a
               href="tel:9896115358"
-              className="hidden items-center gap-2 rounded-full bg-[#14a84b] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c] lg:flex"
+              className="hidden items-center gap-2 rounded-full bg-[#14a84b] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c] xl:flex"
             >
               <Phone size={14} />
               Get a Quote
             </a>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="rounded-lg p-2 text-foreground lg:hidden"
+              className="rounded-lg p-2 text-foreground xl:hidden"
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>

@@ -41,12 +41,12 @@ export default function PageHero({
         transition={{ duration: 0.6 }}
       >
         {/* Breadcrumb */}
-        <nav className="mb-5 flex items-center gap-1.5 text-xs text-white/50">
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-white/50">
           <Link href="/" className="transition-colors hover:text-[#3ddc84]">
             Home
           </Link>
-          <ChevronRight size={13} />
-          <span className="text-white/80">{eyebrow}</span>
+          <ChevronRight size={13} aria-hidden="true" />
+          <span aria-current="page" className="text-white/80">{eyebrow}</span>
         </nav>
 
         <span className="mb-3 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#3ddc84]">

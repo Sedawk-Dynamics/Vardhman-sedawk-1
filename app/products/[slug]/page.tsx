@@ -95,6 +95,22 @@ export default async function ProductDetailPage({
                   ))}
                 </ul>
 
+                {product.specifications && (
+                  <section aria-labelledby="product-specifications" className="mb-8 rounded-xl border border-border bg-card p-5">
+                    <h2 id="product-specifications" className="mb-3 font-serif text-xl text-foreground">
+                      Brochure Specifications
+                    </h2>
+                    <dl className="divide-y divide-border text-sm">
+                      {product.specifications.map(({ label, value }) => (
+                        <div key={label} className="grid gap-1 py-2.5 last:pb-0 sm:grid-cols-[minmax(7rem,1fr)_2fr] sm:gap-4">
+                          <dt className="font-semibold text-foreground">{label}</dt>
+                          <dd className="text-muted-foreground">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                )}
+
                 <div className="mb-8 flex items-start gap-3 rounded-xl border border-border bg-card p-5">
                   <MapPin size={18} className="mt-0.5 shrink-0 text-[#1a5dab]" />
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -103,7 +119,7 @@ export default async function ProductDetailPage({
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>a]:min-h-12 [&>a]:text-center [&>a>svg]:shrink-0">
                   <a
                     href={productWhatsApp(product.name)}
                     target="_blank"
@@ -123,8 +139,6 @@ export default async function ProductDetailPage({
                   {product.brochure && (
                     <a
                       href={encodeURI(product.brochure)}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       download
                       className="flex items-center justify-center gap-2 rounded-full border border-[#0e1c2f] px-7 py-3.5 text-sm font-semibold text-[#0e1c2f] transition-colors hover:bg-[#0e1c2f] hover:text-white dark:border-[#3ddc84] dark:text-[#3ddc84] dark:hover:bg-[#3ddc84] dark:hover:text-[#0a1322]"
                     >
