@@ -2,7 +2,8 @@ import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import PageHero from '@/components/page-hero'
 import IndustriesPageContent from '@/components/industries-page-content'
-import { buildMetadata } from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
+import { breadcrumbJsonLd, buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
   title: 'Industries We Serve',
@@ -16,6 +17,10 @@ export default function IndustriesPage() {
     <>
       <Navbar />
       <main>
+        <JsonLd data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Industries', path: '/industries' },
+        ])} />
         <PageHero
           eyebrow="Industries"
           title="Serving Diverse Sectors"

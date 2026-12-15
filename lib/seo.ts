@@ -11,7 +11,7 @@ export const SITE_NAME = 'BVW — Vardhman Composites India'
 export const SITE_SHORT_NAME = 'BVW India'
 
 export const SITE_DESCRIPTION =
-  'Vardhman Composites India manufactures premium WPC building solutions, energy-efficient UPVC windows and UPVC pipes & fittings under the BVW brand. Trusted by architects, builders and contractors across India.'
+  'BVW (Vardhman Composites India) manufactures WPC doors, frames, decking, cladding, boards and jali, plus UPVC windows and pipes, in Karnal, Haryana.'
 
 export const SITE_KEYWORDS = [
   'WPC door', 'WPC frames', 'WPC cladding', 'WPC decking', 'WPC boards', 'WPC jali',

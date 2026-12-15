@@ -10,6 +10,12 @@ import JsonLd from '@/components/json-ld'
 import { products, getProduct, productWhatsApp } from '@/lib/products'
 import { buildMetadata, productJsonLd, breadcrumbJsonLd } from '@/lib/seo'
 
+/** Trims a description to ~155 characters on a word boundary for search snippets. */
+function metaDescription(text: string, max = 155) {
+  if (text.length <= max) return text
+  return text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,.;:—-]+$/, '') + '…'
+}
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }))
 }
@@ -23,8 +29,8 @@ export async function generateMetadata({
   const product = getProduct(slug)
   if (!product) return { title: 'Product' }
   return buildMetadata({
-    title: product.name,
-    description: product.desc,
+    title: `${product.name} Manufacturer in India`,
+    description: metaDescription(product.desc),
     path: `/products/${product.slug}`,
     image: product.images[0],
   })

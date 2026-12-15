@@ -93,7 +93,7 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
           <span>Plot no 109-110, Sector 3, HSIIDC, Karnal - 132001, Haryana</span>
           <div className="flex items-center gap-6">
-            <a href="tel:9896115358" className="flex items-center gap-1.5 transition-colors hover:text-[#14a84b]">
+            <a href="tel:+919896115358" className="flex items-center gap-1.5 transition-colors hover:text-[#14a84b]">
               <Phone size={12} />
               9896115358
             </a>
@@ -164,7 +164,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a
-              href="tel:9896115358"
+              href="tel:+919896115358"
               className="hidden items-center gap-2 rounded-full bg-[#14a84b] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f8a3c] xl:flex"
             >
               <Phone size={14} />
@@ -202,6 +202,8 @@ export default function Navbar() {
                 {item.children ? (
                   <div className="border-b border-white/10">
                     <button
+                      type="button"
+                      aria-expanded={expanded === item.label}
                       onClick={() => setExpanded(expanded === item.label ? null : item.label)}
                       className="flex w-full items-center justify-between py-4 text-xl font-medium text-white"
                     >
@@ -247,7 +249,7 @@ export default function Navbar() {
             ))}
 
             <div className="mt-8 flex flex-col gap-3 text-sm text-white/60">
-              <a href="tel:9896115358" className="flex items-center gap-2">
+              <a href="tel:+919896115358" className="flex items-center gap-2">
                 <Phone size={14} />
                 9896115358
               </a>

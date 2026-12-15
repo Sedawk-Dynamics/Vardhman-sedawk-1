@@ -7,6 +7,12 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
+import { products as catalogue } from '@/lib/products'
+
+const productHref = (name: string) => {
+  const match = catalogue.find((p) => p.name === name)
+  return match ? `/products/${match.slug}` : '/products'
+}
 
 type ProductItem = {
   id: number
@@ -138,6 +144,7 @@ function CardImages({ images, name, tag }: { images: string[]; name: string; tag
           {images.map((src, i) => (
             <button
               key={src}
+              type="button"
               onClick={() => setIdx(i)}
               aria-label={`Show image ${i + 1} of ${name}`}
               className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'}`}
@@ -221,7 +228,8 @@ export default function ProductsSection() {
                     <h3 className="font-semibold text-foreground text-base mb-2">{product.name}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{product.desc}</p>
                     <Link
-                      href={product.name === 'UPVC Windows' ? '/products#upvc' : '/products#wpc'}
+                      href={productHref(product.name)}
+                      aria-label={`Learn more about ${product.name}`}
                       className="flex items-center gap-1.5 text-[#14a84b] dark:text-[#3ddc84] text-sm font-semibold hover:gap-2.5 transition-all group/btn"
                     >
                       Learn More

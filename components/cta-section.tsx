@@ -50,7 +50,7 @@ export default function CtaSection() {
 
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <a
-                href="tel:9896115358"
+                href="tel:+919896115358"
                 className="flex items-center justify-center gap-2 rounded-full bg-[#14a84b] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0f8a3c] hover:shadow-lg hover:shadow-[#14a84b]/30"
               >
                 <Phone size={16} />

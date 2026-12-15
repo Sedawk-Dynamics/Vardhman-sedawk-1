@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, Navigation, CheckCircle2, AlertCircle } from 'lucide-react'
+import { products } from '@/lib/products'
 
 const WEB3FORMS_KEY = '853217fb-f9a7-4925-a37f-42891dc7fb5d'
 
@@ -96,7 +97,7 @@ export default function ContactSection() {
               </div>
               <div>
                 <p className="font-semibold text-foreground mb-1">Phone & WhatsApp</p>
-                <a href="tel:9896115358" className="text-muted-foreground text-sm hover:text-[#14a84b] transition-colors block">
+                <a href="tel:+919896115358" className="text-muted-foreground text-sm hover:text-[#14a84b] transition-colors block">
                   +91 98961 15358
                 </a>
               </div>
@@ -183,17 +184,9 @@ export default function ContactSection() {
                   className="border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14a84b]/40 bg-[#f5f2ec] dark:bg-[#16233a] text-foreground placeholder:text-muted-foreground transition-all"
                 >
                   <option value="">Select a product...</option>
-                  <option>WPC Doors</option>
-                  <option>WPC Frames</option>
-                  <option>WPC Decking</option>
-                  <option>WPC Cladding</option>
-                  <option>WPC Boards</option>
-                  <option>WPC Jali</option>
-                  <option>WPC Sun Shade Facade Louvers</option>
-                  <option>WPC Profiles</option>
-                  <option>WPC Mouldings</option>
-                  <option>UPVC Windows</option>
-                  <option>UPVC Pipes & Fittings</option>
+                  {products.map((p) => (
+                    <option key={p.slug}>{p.name}</option>
+                  ))}
                   <option>Custom Solution</option>
                 </select>
               </div>

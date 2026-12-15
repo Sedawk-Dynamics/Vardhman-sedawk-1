@@ -1,13 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-
-const milestones = [
-  { year: '2010', text: 'Founded by Navneet Jain in Karnal, Haryana' },
-  { year: '2015', text: 'Expanded WPC product line with advanced manufacturing' },
-  { year: '2019', text: 'Launched UPVC pipes & fittings division under BVW' },
-  { year: '2024', text: 'Pan India presence with 800+ ton monthly capacity' },
-]
+import Link from 'next/link'
 
 export default function AboutSection() {
   return (
@@ -54,7 +48,7 @@ export default function AboutSection() {
               />
               {/* Badge */}
               <div className="absolute bottom-6 left-6 bg-[#0e1c2f]/90 backdrop-blur-sm rounded-xl px-6 py-4">
-                <p className="text-white text-3xl font-bold leading-none">15+</p>
+                <p className="text-white text-3xl font-bold leading-none">16+</p>
                 <p className="text-white/60 text-xs mt-1">Years of Excellence</p>
               </div>
             </div>
@@ -76,55 +70,25 @@ export default function AboutSection() {
               A Trusted Name in <span className="text-[#14a84b]">WPC & UPVC</span> Solutions
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-5 text-base">
-              Vardhman Composites India is a trusted manufacturer of premium WPC profiles and UPVC pipes
-              & fittings under the BVW brand. Founded in 2010 by Navneet Jain, we are committed to
-              delivering innovative, durable, and high-quality solutions for modern infrastructure.
+              BVW (Best Value Wood) was established in 2010 to create a better alternative to
+              conventional wood. With 16+ years of experience in WPC and 26+ years in UPVC, we
+              manufacture WPC doors, frames, decking, cladding, boards, jali and profiles, along with
+              UPVC windows and UPVC pipes &amp; fittings.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8 text-base">
-              With advanced in-house manufacturing, we serve architects, builders, contractors, dealers,
-              and government projects across India and international markets — combining strength,
-              aesthetics, and long-lasting performance.
+              From our ISO-certified facility in Karnal, Haryana, with 800 tonnes/month capacity,
+              we have completed 500+ projects for architects, builders, contractors, dealers and
+              government clients across India, and export to Europe, Singapore and Canada.
             </p>
 
-            <a
+            <Link
               href="/about"
               className="inline-flex items-center gap-2 bg-[#0e1c2f] dark:bg-[#14a84b] text-white px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-[#14a84b] dark:hover:bg-[#0f8a3c] transition-colors"
             >
               Learn More About Us
-            </a>
+            </Link>
           </motion.div>
         </div>
-
-        {/* Timeline */}
-        {/* <motion.div
-          className="bg-[#0e1c2f] rounded-3xl p-8 md:p-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <h3 className="font-serif text-2xl text-white mb-10 text-center">Our Journey</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {milestones.map((m, i) => (
-              <motion.div
-                key={m.year}
-                className="relative flex flex-col gap-3"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm text-white shrink-0"
-                  style={{ background: 'linear-gradient(135deg, #14a84b, #1a5dab)' }}
-                >
-                  {m.year}
-                </div>
-                <p className="text-white/70 text-sm leading-relaxed">{m.text}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div> */}
       </div>
     </section>
   )

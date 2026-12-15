@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronDown, Star, ShieldCheck, Leaf } from 'lucide-react'
 
 const stats = [
-  { value: '15+', label: 'Years of Excellence' },
+  { value: '16+', label: 'Years of Excellence' },
   { value: '800T', label: 'Monthly Production' },
   { value: '500+', label: 'Projects Delivered' },
   { value: 'Pan India', label: 'Presence' },

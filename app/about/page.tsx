@@ -3,7 +3,8 @@ import Footer from '@/components/footer'
 import PageHero from '@/components/page-hero'
 import AboutPageContent from '@/components/about-page-content'
 import MissionVisionSection from '@/components/mission-vision-section'
-import { buildMetadata } from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
+import { breadcrumbJsonLd, buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
   title: 'About Us — WPC & UPVC Manufacturer in Karnal',
@@ -17,6 +18,10 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main>
+        <JsonLd data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ])} />
         <PageHero
           eyebrow="About Us"
           title="Building a Greener Tomorrow, Since 2010"
